@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CallerSim case</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Case study: CallerSim, a mobile game where young people practise emergency calls with an AI operator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Serif+Display:ital@0;1&display=swap">
+<style>
+:root { color-scheme: light; --cream: #F5EFE7; --paper: #FFFDF9; --ink: #17151C; --muted: #5B5662; --line: rgba(23,21,28,.1);
+  --pink: #FFB3D1; --mint: #BFEBD6; --peach: #FFC7A1; --lavender: #CDBDF5; --green: #3BAA74; --sand: #EDE5DA;
+  --serif: "DM Serif Display", Georgia, serif; --sans: "DM Sans", Arial, sans-serif; --gutter: clamp(20px, 5vw, 72px); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body { background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.65; margin: 0; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+.arr { display: inline-block; height: .75em; vertical-align: -.05em; width: .75em; }
+.wrap { margin: 0 auto; max-width: 1180px; padding: 0 var(--gutter); }
+.top .wrap { align-items: center; display: flex; height: 84px; justify-content: space-between; }
+.wordmark { align-items: center; display: inline-flex; font-family: var(--serif); font-size: 22px; gap: 8px; letter-spacing: -.02em; }
+.wordmark svg { display: block; height: 19px; width: auto; }
+.nav { align-items: center; display: flex; font-size: 14px; gap: 28px; }
+.nav a { color: var(--muted); }
+.nav a:hover { color: var(--ink); }
+.nav .nav-cv { border: 1px solid var(--line); border-radius: 99px; color: var(--ink); padding: 6px 14px; }
+
+.pill { align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 99px; display: inline-flex; font-size: 12.5px; font-weight: 500; gap: 8px; letter-spacing: .06em; padding: 6px 14px; text-transform: uppercase; }
+.pill i { background: var(--c, var(--pink)); border-radius: 50%; height: 8px; width: 8px; }
+.label { color: var(--muted); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Topp */
+.c-head { padding: clamp(32px, 5vw, 64px) 0 0; text-align: center; }
+.back { align-items: center; color: var(--muted); display: inline-flex; font-size: 14px; gap: 8px; margin-bottom: 32px; }
+.back:hover { color: var(--ink); }
+.c-head h1 { font-size: clamp(40px, 5.4vw, 76px); isolation: isolate; letter-spacing: -.045em; line-height: 1.02; margin: 20px auto 0; max-width: 13em; }
+.c-head h1 em { position: relative; }
+.c-head h1 em::after { background: var(--pink); border-radius: 99px; bottom: .08em; content: ""; height: .14em; left: 0; opacity: .75; position: absolute; right: 0; z-index: -1; }
+.lead { color: var(--muted); font-size: clamp(17px, 1.4vw, 19px); margin: 20px auto 0; max-width: 34em; }
+.cover { border-radius: 28px; margin-top: clamp(36px, 5vw, 56px); overflow: hidden; }
+.cover img { aspect-ratio: 16 / 9; display: block; object-fit: cover; width: 100%; }
+
+/* Kapittelmeny */
+.chapters { background: color-mix(in srgb, var(--cream) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); margin-top: clamp(40px, 5vw, 64px); position: sticky; top: 0; z-index: 10; }
+.chapters ol { display: flex; gap: 6px; justify-content: center; list-style: none; margin: 0 auto; overflow-x: auto; padding: 12px var(--gutter); scrollbar-width: none; }
+.chapters a { border: 1px solid transparent; border-radius: 99px; color: var(--muted); display: block; font-size: 14px; padding: 7px 16px; transition: background .25s, color .25s, border-color .25s; white-space: nowrap; }
+.chapters a:hover { color: var(--ink); }
+.chapters a.on { background: var(--paper); border-color: var(--line); color: var(--ink); }
+
+/* Byggeklosser */
+.block { padding: clamp(56px, 7vw, 96px) 0 0; }
+.two { align-items: center; display: grid; gap: clamp(32px, 5vw, 72px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.two.top { align-items: start; }
+.two h3, .solo h3 { font-size: clamp(26px, 2.4vw, 34px); letter-spacing: -.03em; line-height: 1.1; margin-bottom: 16px; }
+.two p, .solo p { color: var(--muted); font-size: 16.5px; }
+.two p + p { margin-top: 12px; }
+.goals { counter-reset: g; list-style: none; margin: 20px 0 0; padding: 0; }
+.goals li { counter-increment: g; font-size: 15.5px; padding: 6px 0 6px 30px; position: relative; }
+.goals li::before { color: var(--muted); content: counter(g) "."; left: 0; position: absolute; }
+.meta { margin: 0; }
+.meta div { border-top: 1px solid var(--line); display: grid; gap: 20px; grid-template-columns: 140px 1fr; padding: 16px 0; }
+.meta div:last-child { border-bottom: 1px solid var(--line); }
+.meta dt { padding-top: 2px; }
+.meta dd { font-size: 15px; margin: 0; }
+.cards { display: grid; gap: 12px; margin-top: 24px; }
+.cards.row { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); margin-top: 32px; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+.card .label { display: block; margin-bottom: 6px; }
+.card p { color: var(--ink) !important; font-size: 15px !important; line-height: 1.5; }
+.card p + p { color: var(--muted) !important; margin-top: 6px !important; }
+.panel { background: var(--sand); border-radius: 28px; padding: clamp(20px, 3.5vw, 44px); }
+.panel .label { display: block; margin-bottom: 18px; text-align: center; }
+.panel figcaption, .cap { color: var(--muted); font-size: 13.5px; margin-top: 18px; text-align: center; }
+.phones { display: grid; gap: clamp(10px, 2vw, 24px); grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); margin: 0 auto; max-width: var(--mw, 440px); }
+.phones img { border-radius: 18px; box-shadow: 0 12px 28px rgba(23,21,28,.1); width: 100%; }
+.phones video { border-radius: 18px; box-shadow: 0 12px 28px rgba(23,21,28,.1); width: 100%; display: block; aspect-ratio: 390 / 844; object-fit: cover; }
+.phones figure { margin: 0; }
+.phones figcaption { margin-top: 10px; }
+.wide-img img { border-radius: 14px; margin: 0 auto; }
+.quotes { display: grid; gap: 12px; }
+.quotes blockquote { background: var(--paper); border-radius: 16px; font-family: var(--serif); font-size: 18px; line-height: 1.35; margin: 0; padding: 16px 20px; }
+
+/* Bånd og kapittelstart */
+.band { background: var(--bg, #F8DCE6); margin-top: clamp(56px, 7vw, 96px); padding: clamp(48px, 6vw, 80px) 0; text-align: center; }
+.band p:last-child { font-family: var(--serif); font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -.02em; line-height: 1.3; margin: 14px auto 0; max-width: 28em; }
+.chapter { padding-top: clamp(80px, 10vw, 136px); text-align: center; }
+.chapter h2 { font-size: clamp(32px, 3.6vw, 50px); letter-spacing: -.035em; line-height: 1.08; margin: 18px auto 0; max-width: 16em; }
+.chapter > .wrap > p { color: var(--muted); font-size: 17px; margin: 16px auto 0; max-width: 40em; }
+.solo { margin: 0 auto; max-width: 760px; }
+.chapter > :not(:first-child) { text-align: left; }
+.chapter .panel .label, .chapter figcaption { text-align: center; }
+.jr { margin-top: 0; }
+.ba { align-items: end; display: grid; gap: 24px; grid-template-columns: 1fr 1fr; margin: 0 auto; max-width: 520px; }
+.ba figure { margin: 0; }
+.ba img { border-radius: 16px; box-shadow: 0 12px 28px rgba(23,21,28,.1); width: 100%; }
+.ba figcaption b { color: var(--ink); }
+
+.lcards { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lcard { background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 28px 26px 30px; }
+.l-ic { align-items: center; background: color-mix(in srgb, var(--c) 60%, var(--paper)); border-radius: 50%; display: flex; height: 44px; justify-content: center; margin-bottom: 22px; width: 44px; }
+.l-ic svg { height: 21px; width: 21px; }
+.lcard h4 { font-family: var(--serif); font-size: 23px; font-weight: 400; letter-spacing: -.02em; line-height: 1.15; margin: 8px 0 10px; }
+.lcard p { color: var(--muted); font-size: 15px; line-height: 1.55; }
+@media (max-width: 860px) { .lcards { grid-template-columns: 1fr; } }
+.finds { list-style: none; margin: 20px 0 0; padding: 0; }
+.finds li { align-items: center; border-top: 1px solid var(--line); display: flex; gap: 18px; padding: 16px 0; }
+.finds li:last-child { border-bottom: 1px solid var(--line); }
+.finds span { align-items: center; background: var(--c); border-radius: 50%; display: flex; flex: none; font-family: var(--serif); font-size: 18px; height: 40px; justify-content: center; width: 40px; }
+.finds p { color: var(--ink) !important; font-size: 16.5px !important; line-height: 1.45; }
+.quotes blockquote { border-radius: 18px 18px 18px 4px; padding: 18px 20px 18px 50px; position: relative; }
+.quotes blockquote::before { color: var(--pink); content: "\201C"; font-size: 46px; left: 16px; line-height: 1; position: absolute; top: 12px; }
+.persona { padding: 22px 22px 24px; }
+.av { display: block; height: 64px; margin-bottom: 14px; width: 64px; }
+.ov-lead { font-family: var(--serif); font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -.02em; line-height: 1.3; margin: 0 auto; max-width: 30em; text-align: center; }
+.ov-lead em { color: var(--muted); }
+.facts4 { border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); display: grid; gap: 24px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: clamp(36px, 4vw, 56px) 0 0; padding: 22px 0; }
+.facts4 dt { margin-bottom: 6px; }
+.facts4 dd { font-size: 15px; margin: 0; }
+.mine-row { align-items: center; display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
+.mine-row ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.mine-row li { border: 1px dashed rgba(23,21,28,.28); border-radius: 99px; font-size: 13px; padding: 6px 12px; }
+@media (max-width: 860px) { .facts4 { grid-template-columns: 1fr 1fr; } .ov-lead { text-align: left; } }
+.wsteps { counter-reset: w; list-style: none; margin: 0; padding: 0; }
+.wsteps li { background: var(--paper); border-radius: 16px; counter-increment: w; font-size: 15px; line-height: 1.5; padding: 14px 18px 14px 56px; position: relative; }
+.wsteps li + li { margin-top: 10px; }
+.wsteps li::before { align-items: center; background: var(--cream); border-radius: 50%; content: counter(w); display: flex; font-family: var(--serif); font-size: 16px; height: 28px; justify-content: center; left: 16px; position: absolute; top: 14px; width: 28px; }
+.wsteps b { display: block; font-weight: 600; }
+.quote-inline { color: var(--ink) !important; font-family: var(--serif); font-size: 22px !important; letter-spacing: -.01em; line-height: 1.3; margin-top: 24px !important; }
+.quote-inline small { color: var(--muted); display: block; font-family: var(--sans); font-size: 13px; margin-top: 6px; }
+.ai-split { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+.ai-split > div { background: var(--paper); border-radius: 18px; padding: 20px; }
+.ai-split .label { display: block; margin-bottom: 10px; text-align: left; }
+.ai-split ul { list-style: none; margin: 0; padding: 0; }
+.ai-split li { border-top: 1px solid var(--line); font-size: 14.5px; padding: 8px 0; }
+@media (max-width: 560px) { .ai-split { grid-template-columns: 1fr; } }
+.tvtabs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 20px; }
+.tvtabs button { background: transparent; border: 1px solid transparent; border-radius: 99px; color: var(--muted); cursor: pointer; font: inherit; font-size: 14px; padding: 8px 16px; }
+.tvtabs button:hover { color: var(--ink); }
+.tvtabs button.on { background: var(--paper); border-color: var(--line); color: var(--ink); }
+.tvview { margin: 0 auto; max-width: 900px; }
+.tvview img { border-radius: 8px; box-shadow: 0 16px 36px rgba(23,21,28,.1); width: 100%; }
+.tvview img[hidden] { display: none; }
+/* Neste */
+.next { padding: clamp(80px, 10vw, 136px) 0 clamp(64px, 8vw, 104px); }
+.next a { align-items: center; border-top: 1px solid var(--line); display: flex; gap: 24px; justify-content: space-between; padding-top: 32px; }
+.next small { color: var(--muted); display: block; font-size: 13px; }
+.next h3 { font-size: clamp(26px, 3vw, 38px); letter-spacing: -.03em; margin-top: 4px; }
+.next .go { border: 1px solid var(--ink); border-radius: 99px; flex: none; font-size: 15px; padding: 10px 18px; transition: background .2s, color .2s; }
+.next a:hover .go { background: var(--ink); color: var(--paper); }
+
+footer { background: var(--ink); border-radius: 28px 28px 0 0; color: var(--paper); }
+footer .wrap { padding-bottom: 32px; padding-top: clamp(56px, 7vw, 88px); }
+.f-cta { align-items: end; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; }
+.f-cta h2 { font-size: clamp(34px, 4.4vw, 60px); letter-spacing: -.04em; line-height: 1; }
+.f-cta h2 em { color: var(--pink); }
+.f-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.f-links a { border: 1px solid rgba(255,253,249,.28); border-radius: 99px; font-size: 14px; padding: 10px 18px; }
+.f-links a:hover { border-color: var(--pink); color: var(--pink); }
+.foot { border-top: 1px solid rgba(255,253,249,.16); color: rgba(255,253,249,.6); display: flex; flex-wrap: wrap; font-size: 13px; gap: 12px 32px; justify-content: space-between; margin-top: 56px; padding-top: 24px; }
+
+@media (max-width: 860px) {
+  .two { grid-template-columns: 1fr; }
+  .two .panel { order: 2; }
+  .cards.row { grid-template-columns: 1fr; }
+  .chapters ol { justify-content: flex-start; }
+  .meta div { grid-template-columns: 110px 1fr; }
+}
+@media (max-width: 560px) {
+  .nav { gap: 16px; }
+  .nav a:not(.nav-cv):not(:first-child) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.jr { margin-top: 32px; }
+.jr-tabs { background: var(--paper); border-radius: 999px; display: inline-flex; gap: 4px; margin-bottom: 16px; padding: 4px; }
+.jr-tabs button { background: none; border: 0; border-radius: 999px; color: var(--muted); cursor: pointer; font: inherit; font-size: 14.5px; padding: 8px 18px; }
+.jr-tabs button.on { background: var(--ink); color: var(--paper); }
+.jr-scroll { background: var(--paper); border-radius: 24px; overflow-x: auto; }
+.jr-in { min-width: 760px; padding: clamp(20px, 3vw, 36px); }
+.jr-row { align-items: start; display: grid; gap: 14px; grid-template-columns: 96px repeat(4, 1fr); padding: 14px 0; }
+.jr-row + .jr-row { border-top: 1px solid rgba(23, 21, 28, .08); }
+.jr-lab { color: var(--muted); font-size: 12px; letter-spacing: .05em; padding-top: 3px; text-transform: uppercase; }
+.jr-phases { padding-top: 0; }
+.jr-phases b { border-top: 4px solid var(--p); font-family: var(--serif); font-size: 19px; font-weight: 400; letter-spacing: -.01em; padding-top: 12px; }
+.jr-phases b small { color: var(--muted); display: block; font-family: var(--sans); font-size: 11.5px; letter-spacing: .06em; margin-bottom: 2px; }
+.jr-row p { font-size: 14.5px; line-height: 1.5; margin: 0 !important; }
+.jr-mood .jr-curve { grid-column: 2 / -1; height: 116px; position: relative; }
+.jr-curve svg { height: 100%; inset: 0; position: absolute; width: 100%; }
+.jr-face { height: 40px; position: absolute; transform: translate(-50%, -50%); width: 40px; }
+.jr-face svg { display: block; height: 100%; width: 100%; }
+.jr-think p { color: var(--muted); font-family: var(--serif); font-size: 16.5px; font-style: italic; }
+.jr-view[hidden] { display: none; }
+.jr-hint { color: var(--muted); display: none; font-size: 13px; margin-top: 10px; }.phones.tv img { border-radius: 6px; }
+/* Oversikt over hele appen: telefon i midten, funksjoner på hver side */
+.ov { align-items: center; display: grid; gap: clamp(20px, 3vw, 44px); grid-template-columns: minmax(0, 1fr) minmax(0, 250px) minmax(0, 1fr); margin-top: 8px; text-align: left; }
+.ov-col { display: grid; gap: clamp(26px, 3vw, 38px); }
+.ov-it { align-items: flex-start; display: flex; gap: 14px; }
+.ov-it > div { max-width: 27ch; }
+.ov-l .ov-it > div { margin-left: auto; }
+.ov-l .ov-it { flex-direction: row-reverse; text-align: right; }
+.ov-ic { align-items: center; background: color-mix(in srgb, var(--c) 60%, #fff); border-radius: 50%; color: var(--ink); display: flex; flex: none; height: 46px; justify-content: center; width: 46px; }
+.ov-ic svg { height: 22px; width: 22px; }
+.ov-it h4 { font-size: 17px; margin: 2px 0 4px; }
+.ov-it p { color: var(--muted); font-size: 14px; line-height: 1.45; margin: 0; }
+.ov-phone img { border-radius: 22px; box-shadow: 0 22px 46px rgba(23,21,28,.14); display: block; width: 100%; }
+@media (max-width: 860px) { .ov { grid-template-columns: 1fr; } .ov-phone { margin: 0 auto; order: -1; width: 58%; } .ov-l .ov-it { flex-direction: row; text-align: left; } }
+
+/* Utvikling: fra første skisse til appen */
+.evo { align-items: center; display: grid; gap: clamp(28px, 5vw, 64px); grid-template-columns: minmax(0, 250px) minmax(0, 1fr); margin: 8px auto 0; max-width: 680px; }
+.evo-phone { aspect-ratio: 600 / 1298; position: relative; }
+.evo-phone img { border-radius: 18px; box-shadow: 0 16px 36px rgba(23,21,28,.12); height: 100%; inset: 0; opacity: 0; position: absolute; transform: translateY(14px) scale(.97); transition: opacity .9s ease, transform 1s cubic-bezier(.2,.7,.2,1); width: 100%; }
+.evo-phone img.on { opacity: 1; transform: none; }
+.evo-steps { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; position: relative; }
+.evo-steps::before { background: var(--line, rgba(23,21,28,.12)); bottom: 22px; content: ""; left: 7px; position: absolute; top: 22px; width: 2px; }
+.evo-steps li { position: relative; }
+.evo-steps button { background: none; border: 0; border-radius: 14px; color: inherit; cursor: pointer; display: grid; font: inherit; gap: 2px; padding: 12px 14px 12px 34px; text-align: left; width: 100%; }
+.evo-steps button::before { background: var(--paper, #fff); border: 2px solid rgba(23,21,28,.18); border-radius: 50%; content: ""; height: 12px; left: 1px; position: absolute; top: 18px; transition: background .4s, border-color .4s, transform .4s; width: 12px; }
+.evo-steps b { color: var(--muted); font-size: 17px; font-weight: 600; transition: color .4s; }
+.evo-steps span { color: var(--muted); font-size: 14px; opacity: .8; }
+.evo-steps li.on b { color: var(--ink); }
+.evo-steps li.on button::before { background: var(--peach); border-color: var(--peach); transform: scale(1.25); }
+@media (hover: hover) { .evo-steps button:hover b { color: var(--ink); } }
+@media (max-width: 620px) { .evo { grid-template-columns: 1fr; } .evo-phone { margin: 0 auto; width: 62%; } }
+@media (prefers-reduced-motion: reduce) { .evo-phone img { transition: none; } }
+
+/* Bevegelse: rolig inntoning, ala Meeko */
+@keyframes moUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes moCover { from { opacity: 0; transform: translateY(40px) scale(.97); } to { opacity: 1; transform: none; } }
+.js-mo .c-head .back, .js-mo .c-head .pill, .js-mo .c-head h1, .js-mo .c-head .lead { animation: moUp 1s cubic-bezier(.2,.7,.2,1) both; }
+.js-mo .c-head .pill { animation-delay: .08s; } .js-mo .c-head h1 { animation-delay: .16s; } .js-mo .c-head .lead { animation-delay: .28s; }
+.js-mo .c-head .cover { animation: moCover 1.3s cubic-bezier(.2,.7,.2,1) .38s both; }
+.c-head .cover img { will-change: transform; }
+.js-mo .mo { opacity: 0; transform: translateY(26px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+.js-mo .mo.in { opacity: 1; transform: none; }
+.lcard, .card { transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s; }
+@media (hover: hover) { .lcard:hover, .card:hover { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .js-mo .c-head *, .js-mo .c-head .cover { animation: none !important; } .js-mo .mo { opacity: 1; transform: none; transition: none; } }
+.f-brand { align-items: center; display: inline-flex; }
+.f-brand svg { color: #FFFDF9; display: block; height: 20px; width: auto; }
+.foot { align-items: center; }
+.lang, .nav-cv, .wordmark { white-space: nowrap; }
+@media (max-width: 560px) { .nav { gap: 14px !important; } .nav > a:not(.nav-cv):not(:first-child) { display: none !important; } }
+.phones img { border-radius: 0; box-shadow: none; filter: drop-shadow(0 12px 18px rgba(23,21,28,.12)); }
+
+.sec-h { font-size: clamp(26px, 2.4vw, 34px); letter-spacing: -.03em; line-height: 1.1; margin-bottom: 16px !important; }
+.steps4 { display: grid; gap: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.steps4 .lcard { padding: 24px 22px 26px; }
+.steps4 .lcard h4 { font-size: 21px; }
+.ark-grid { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+.ark-grid img { background: #fff; border-radius: 10px; display: block; height: auto; width: 100%; }
+.figpair { align-items: start; display: grid; gap: 16px; grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); margin: clamp(32px, 4vw, 48px) auto 0; max-width: 780px; }
+.figpair figure { background: var(--sand); border-radius: 24px; margin: 0; padding: clamp(16px, 2vw, 24px); }
+.figpair img { border-radius: 12px; display: block; height: auto; width: 100%; }
+.figpair figcaption { color: var(--muted); font-size: 13.5px; line-height: 1.45; margin-top: 12px; text-align: center; }
+.wish { border-collapse: collapse; width: 100%; }
+.wish th { color: var(--muted); font-size: 12px; font-weight: 500; letter-spacing: .08em; padding: 0 14px 10px 0; text-align: left; text-transform: uppercase; }
+.wish td { border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.45; padding: 12px 14px 12px 0; vertical-align: top; }
+.wish td:first-child { font-family: var(--serif); font-size: 17px; width: 48%; }
+.wish td:last-child { padding-right: 0; }
+@media (max-width: 1099px) { .steps4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 899px) {
+  .steps4, .figpair { grid-template-columns: 1fr; }
+  .figpair figure:last-child img { margin: 0 auto; max-width: 260px; }
+}
+.need { align-items: center; display: flex; gap: 16px; }
+.need .l-ic { flex: none; height: 42px; margin: 0; width: 42px; }
+.need .l-ic svg { height: 20px; width: 20px; }
+.tl-panel { margin-top: 28px; }
+.tl { display: grid; gap: 28px; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 8px 0 0; padding: 0; position: relative; }
+.tl::before { border-top: 1.5px dashed rgba(23,21,28,.22); content: ""; left: 16.7%; position: absolute; right: 16.7%; top: 22px; }
+.tl li { position: relative; text-align: center; }
+.tl .l-ic { margin: 0 auto 14px; position: relative; }
+.tl-n { color: var(--muted); display: block; font-size: 12px; letter-spacing: .08em; }
+.tl b { display: block; font-family: var(--serif); font-size: 20px; font-weight: 400; margin-top: 4px; }
+.tl p { color: var(--muted); font-size: 14.5px; line-height: 1.5; margin: 6px auto 0; max-width: 250px; }
+.tl-q { border-top: 1px solid var(--line); margin: 32px auto 0 !important; max-width: 560px; padding-top: 24px; text-align: center; }
+.tl4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tl4::before { left: 12.5%; right: 12.5%; }
+@media (max-width: 1099px) and (min-width: 900px) { .tl4 { grid-template-columns: 1fr 1fr; } .tl4::before { display: none; } }
+@media (max-width: 899px) { .tl { grid-template-columns: 1fr; } .tl::before { display: none; } }
+
+.bal { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bal .card { background: var(--sand); border: 0; box-shadow: none; display: flex; flex-direction: column; gap: 10px; padding: 24px 22px; }
+.bal h4 { font-family: var(--serif); font-size: 20px; font-weight: 400; letter-spacing: -.01em; line-height: 1.2; margin: 0; }
+.bal .vs { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.bal p { color: var(--ink); font-size: 14.5px; line-height: 1.5; margin: 0; }
+.bal p b { font-weight: 500; }
+.eco { background: var(--sand); border-radius: 28px; margin-left: auto; margin-right: auto; max-width: 900px; padding: clamp(20px, 3vw, 36px); }
+.eco-r2 { background: color-mix(in srgb, var(--lavender) 35%, var(--paper)); border-radius: 22px; margin-top: 18px; padding: clamp(18px, 2.4vw, 28px); }
+.eco-core { background: color-mix(in srgb, var(--lavender) 80%, white); border-radius: 18px; margin-top: 18px; padding: 20px; text-align: center; }
+.eco-core b { display: block; font-family: var(--serif); font-size: 22px; font-weight: 400; }
+.eco-core small { color: var(--muted); font-size: 13.5px; }
+.eco .label { display: block; text-align: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+.chip { background: var(--paper); border-radius: 14px; padding: 10px 16px; text-align: center; }
+.chip b { display: block; font-size: 14.5px; font-weight: 500; }
+.chip small { color: var(--muted); display: block; font-size: 12.5px; margin-top: 2px; }
+@media (max-width: 899px) { .bal { grid-template-columns: 1fr; } .chip { flex: 1 1 100%; } }
+.vc { align-items: stretch; display: grid; gap: 10px; grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1fr; }
+.vc-col { background: color-mix(in srgb, var(--c) 28%, var(--paper)); border-radius: 22px; padding: 24px 18px; text-align: center; }
+.vc-col .l-ic { margin: 0 auto 14px; }
+.vc-col h4 { font-family: var(--serif); font-size: 21px; font-weight: 400; margin: 4px 0 16px; }
+.vc-col ul { display: flex; flex-direction: column; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.vc-col li { background: var(--paper); border-radius: 14px; padding: 12px 14px; }
+.vc-col li b { display: block; font-size: 14.5px; font-weight: 500; }
+.vc-col li small { color: var(--muted); display: block; font-size: 12.5px; line-height: 1.4; margin-top: 2px; }
+.vc-arr { align-items: center; color: var(--muted); display: flex; justify-content: center; }
+.vc-arr svg { height: 22px; width: 22px; }
+@media (max-width: 899px) { .vc { grid-template-columns: 1fr; } .vc-arr { height: 24px; } .vc-arr svg { transform: rotate(90deg); } }
+.bcard { background: color-mix(in srgb, var(--c) 30%, var(--paper)); border-radius: 24px; display: flex; flex-direction: column; gap: 18px; padding: 26px 22px 22px; }
+.scale { align-items: center; color: var(--muted); display: flex; font-size: 11.5px; gap: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.scale span { flex: none; }
+.scale i { background: color-mix(in srgb, var(--c) 90%, var(--ink) 10%); border-radius: 2px; display: block; flex: 1; height: 3px; position: relative; }
+.scale em { background: var(--ink); border: 3px solid var(--paper); border-radius: 50%; box-shadow: 0 1px 4px rgba(23,21,28,.18); height: 16px; position: absolute; top: 50%; transform: translate(-50%, -50%); width: 16px; }
+.bcard h4 { font-family: var(--serif); font-size: 21px; font-weight: 400; letter-spacing: -.01em; line-height: 1.2; margin: 0; }
+.bcard .choice { background: var(--paper); border-radius: 16px; margin-top: auto; padding: 14px 16px; }
+.bcard .choice .label { display: block; margin-bottom: 4px; }
+.bcard .choice p { color: var(--ink); font-size: 14.5px; line-height: 1.5; margin: 0; }
+.blist { max-width: 1000px; }
+.brow { align-items: center; border-top: 1px solid var(--line); display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.4fr); padding: 26px 0; }
+.brow:last-child { border-bottom: 1px solid var(--line); }
+.brow .scale i { background: color-mix(in srgb, var(--c) 100%, var(--ink) 8%); height: 4px; }
+.brow .scale em { background: color-mix(in srgb, var(--c) 55%, var(--ink)); }
+.brow h4 { font-family: var(--serif); font-size: 21px; font-weight: 400; letter-spacing: -.01em; line-height: 1.25; margin: 0; }
+.brow p { color: var(--ink); font-size: 15px; line-height: 1.5; margin: 0; }
+.brow p .label { display: block; margin-bottom: 4px; }
+@media (max-width: 899px) { .brow { gap: 14px; grid-template-columns: 1fr; } }
+.wrap.block { padding-left: var(--gutter); padding-right: var(--gutter); }
+.blist { max-width: none; }
+.sys { border-top: 1px solid var(--line); margin-top: clamp(40px, 5vw, 56px); padding-top: clamp(32px, 4vw, 44px); text-align: center; }
+.sys > p { color: var(--muted); font-size: 15.5px; margin: 8px auto 0; max-width: 560px; }
+.sys .tl { margin-top: 28px; }
+.sys .tl b { font-size: 18px; }
+</style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-mo');</script>
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash){window.scrollTo(0,0);addEventListener('load',function(){window.scrollTo(0,0)});}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="index-en.html" aria-label="Michelle Osnes, home"><svg viewBox="-1 0 59.9 27.6" aria-hidden="true"><path d="M5.9 26.7V13.8A5.1 7.1 0 0 1 16.1 13.8V20.9A5.8 5.8 0 0 0 21.9 26.7V13.8A5.1 7.1 0 0 1 32.1 13.8H37.9A10.9 12.9 0 0 0 19 5.04A10.9 12.9 0 0 0 0.1 13.8V20.9A5.8 5.8 0 0 0 5.9 26.7Z" fill="currentColor"/><circle cx="45" cy="13.8" r="10" fill="none" stroke="currentColor" stroke-width="5.8"/></svg></a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="index-en.html#prosjekter">Work</a>
+      <a href="index-en.html#om">About</a>
+      <a href="index-en.html#kontakt">Contact</a>
+      <span class="lang"><a href="callersim.html" hreflang="nb" lang="nb">NO</a> / <b>EN</b></span>
+      <a class="nav-cv" href="michelle-osnes-cv.pdf" target="_blank" rel="noopener">CV <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="c-head"><div class="wrap">
+  <a class="back" href="index-en.html#prosjekter"><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M10 6H2.5M6 2.5L2.5 6 6 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> All work</a><br>
+  <span class="pill" style="--c: var(--lavender)"><i></i>Learning · CallerSim</span>
+  <h1>Practise calling <em>before it matters.</em></h1>
+  <p class="lead">A mobile game where young people practise emergency calls with an AI operator, in a place where it’s safe to make mistakes.</p>
+  <div class="cover"><img width="2400" height="1500" decoding="async" src="case/sim-cover.webp" alt="CallerSim: start screen and level map on two phones"></div>
+</div></section>
+<nav class="chapters" aria-label="Chapters"><ol><li><a href="#oversikt">Overview</a></li><li><a href="#innsikt">Research</a></li><li><a href="#konsept">Concept</a></li><li><a href="#losning">Solution</a></li><li><a href="#ai">AI</a></li><li><a href="#refleksjon">Reflection</a></li></ol></nav>
+<section id="oversikt" class="block"><div class="wrap">
+  <p class="ov-lead">Most people call the emergency number (113 in Norway) for the first time in a real emergency. We designed a game where young people can practise the call, <em>before it matters.</em></p>
+  <div style="margin-top:clamp(36px,4vw,56px)"><div class="lcards"><div class="lcard" style="--c: var(--lavender)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span><span class="label">Outcome</span><h4>More confident callers</h4><p>Players should feel confident calling, and know what they’ll be asked.</p></div><div class="lcard" style="--c: var(--peach)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg></span><span class="label">Outcome</span><h4>The right number</h4><p>Understand when to call 113, and when the emergency clinic is the right choice.</p></div><div class="lcard" style="--c: var(--mint)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5-9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span><span class="label">Deliverable</span><h4>Design and prototype</h4><p>Handed over to Sklls, who are leading further development.</p></div></div></div>
+  <dl class="facts4">
+    <div><dt class="label">Role</dt><dd>UX/UI designer in a team with another designer, with lead responsibility for the visual design</dd></div>
+    <div><dt class="label">Client</dt><dd>Sklls, through Webstep</dd></div>
+    <div><dt class="label">Timeline</dt><dd>February–June 2024</dd></div>
+    <div><dt class="label">Audience</dt><dd>Young people aged 13 to 20</dd></div>
+  </dl>
+  <div class="mine-row"><span class="label">My contributions</span><ul><li>Expert interviews</li><li>Co-design workshops</li><li>Research synthesis</li><li>User flows</li><li>Visual design</li><li>Prototyping</li><li>User testing</li></ul></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="two">
+    <div>
+      <h3>The challenge</h3>
+      <p>A Norstat survey showed that around a third of people hesitate to call the emergency number in an acute situation. First aid training often skips the call itself, and there was no way for most people to practise it.</p>
+      <p>Emergency dispatch (AMK) finds that the call itself is rarely the problem. The problem is that people hesitate to call, dial the wrong number, or ask someone else to call for them.</p>
+      <div class="cards">
+        <div class="card need" style="--c: var(--lavender)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.8-4 3.8-6.2 7.5-6.2s6.7 2.2 7.5 6.2"/></svg></span><div><span class="label">User need</span><p>Know what happens on the call, and feel confident calling.</p></div></div>
+        <div class="card need" style="--c: var(--peach)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18v-5.5a5 5 0 0 1 10 0V18"/><path d="M5 18h14v3H5z"/><path d="M12 3v2.2"/><path d="m4.6 6.6 1.5 1.5"/><path d="m19.4 6.6-1.5 1.5"/></svg></span><div><span class="label">Emergency services need</span><p>Faster, more precise calls, so help arrives sooner.</p></div></div>
+      </div>
+    </div>
+    <figure class="panel" style="margin:0"><span class="label">First look at the game</span>
+      <div class="phones" style="--n:1;--mw:230px"><img width="700" height="1372" decoding="async" src="case/sim-start.webp" alt="Start screen: Does calling 113 cost money? It’s free!"></div>
+      <figcaption>Myths are busted right away: calling is free.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" style="--bg:#E9E1F8"><div class="wrap"><p class="label">From the client</p><p>“We believe more lives can be saved if people gain the confidence to call 113 without hesitating.”<small style="color:var(--muted);display:block;font-family:var(--sans);font-size:14px;letter-spacing:0;margin-top:14px">Håkon Hapnes Strand, CTO at Sklls</small></p></div></section>
+<section class="chapter" id="innsikt"><div class="wrap">
+  <span class="pill" style="--c: var(--mint)"><i></i>Research</span>
+  <h2>Experts and young people <em>on the team.</em></h2>
+  <p>We held in-depth interviews with experts in emergency medicine, including researchers and people who take emergency calls. In parallel, we ran co-design workshops with young people from volunteer organisations and pupils at a lower secondary school.</p>
+</div>
+<div class="wrap block" style="padding-top:clamp(40px,5vw,64px)">
+  <div class="solo" style="text-align:center">
+    <h3>Experience first, then design</h3>
+    <p>Before the young people said anything about the app, they got to feel the situation for themselves, while we observed and took notes. That gave us insight we wouldn’t have got from interviews alone: what is hard when every second counts, and what they actually need to practise.</p>
+  </div>
+  <div class="panel tl-panel"><span class="label">How we ran the first workshop</span>
+    <ol class="tl tl4">
+      <li style="--c: var(--mint)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4l-2-2.5h-2L9 17H5a2 2 0 0 1-2-2V9Z"/><circle cx="8" cy="12" r="1.3"/><circle cx="16" cy="12" r="1.3"/></svg></span><span class="tl-n">01</span><b>VR scenario</b><p>Participants experienced a simulated traffic accident in VR headsets.</p></li>
+      <li style="--c: var(--lavender)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span><span class="tl-n">02</span><b>The emergency call</b><p>They called emergency dispatch, and later tested an early version of the AI operator.</p></li>
+      <li style="--c: var(--peach)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8.2 8.3 20 17"/><path d="M8.2 15.7 20 7"/></svg></span><span class="tl-n">03</span><b>Co-design</b><p>In small groups, they put together their own version of the app.</p></li>
+      <li style="--c: var(--pink)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v11H4z"/><path d="M12 15v5"/><path d="M8.5 20h7"/><path d="M8 11l3-3 2 2 3-3"/></svg></span><span class="tl-n">04</span><b>Presentation</b><p>Each group presented its solution, and we asked follow-up questions.</p></li>
+    </ol>
+  </div>
+  <div class="two top" style="margin-top:clamp(56px,7vw,96px)">
+    <figure class="panel" style="margin:0"><span class="label">Answer sheets from the workshops</span>
+      <div class="ark-grid">
+        <img decoding="async" width="1200" height="570" src="case/sim-ark1.webp" alt="Answer sheet with a level map, keypad, points and a “Well done” screen">
+        <img decoding="async" width="1200" height="606" src="case/sim-ark2.webp" alt="Answer sheet with a start screen, scenario choice and points">
+        <img decoding="async" width="1200" height="527" src="case/sim-ark3.webp" alt="Answer sheet with a sketch of an accident scene, points and age adaptation">
+        <img decoding="async" width="1200" height="624" src="case/sim-ark4.webp" alt="Answer sheet with a menu, toolbar and result">
+      </div>
+      <figcaption>Names and faces have been left out.</figcaption></figure>
+    <div>
+      <h3>Co-design with cut and paste</h3>
+      <p>I developed the toolkit for the co-design exercise: A3 answer sheets with blank phone frames, and cut-out UI elements such as a keypad, buttons, points and stars.</p>
+      <p>The sheet guided everyone through the same questions: How should the game work? How do you know if you’re doing it right? What is the goal of the app?</p>
+      <p>That way everyone could contribute, including those who don’t like drawing, and the answers were easy to compare in the analysis. I facilitated the workshops at the school together with a colleague, with a format adapted for younger participants.</p>
+    </div>
+  </div>
+  <div class="solo" style="margin-top:clamp(56px,7vw,96px)">
+    <h3 style="text-align:center">Five key findings</h3>
+    <ol class="finds">
+      <li style="--c: var(--peach)"><span>1</span><p>Surprisingly many thought calling the emergency number cost money.</p></li>
+      <li style="--c: var(--lavender)"><span>2</span><p>Emergency dispatch increasingly uses video calls, but opening the link in the middle of an emergency felt unfamiliar. That needs practice too.</p></li>
+      <li style="--c: var(--mint)"><span>3</span><p>The young people wanted to master something, not be tested. The feedback had to be positive and specific.</p></li>
+      <li style="--c: var(--pink)"><span>4</span><p>It shouldn’t be too frightening. They preferred illustrations and animation to realistic images.</p></li>
+      <li style="--c: var(--sand)"><span>5</span><p>Several raised accessibility themselves: a pause button, and that the app must work without sound.</p></li>
+    </ol>
+  </div>
+  <div class="solo" style="max-width:none;margin-top:clamp(56px,7vw,96px)">
+    <h3 style="text-align:center">Who we designed for</h3>
+    <div class="cards row">
+      <div class="card persona"><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="cteen"><circle cx="32" cy="32" r="32"/></clipPath><g clip-path="url(#cteen)"><circle cx="32" cy="32" r="32" fill="#E3DAF7"/><path d="M19 30c-1-10 5-17 13-17s14 7 13 17l1 8H18Z" fill="#3B2A22"/><path d="M14 64c1-11 8-17 18-17s17 6 18 17Z" fill="#F2C14E"/><rect x="28" y="38" width="8" height="10" rx="3" fill="#F2C9A8"/><ellipse cx="32" cy="30" rx="11" ry="12.5" fill="#F2C9A8"/><path d="M21 28c1-8 6-12 11-12 6 0 10 4 11 11-4-2-10-5-13-8-2 4-5 7-9 9Z" fill="#3B2A22"/><circle cx="28" cy="31" r="1.3" fill="#17151C"/><circle cx="36" cy="31" r="1.3" fill="#17151C"/><path d="M29 36.5c1.8 1.4 4.2 1.4 6 0" stroke="#17151C" stroke-width="1.3" fill="none" stroke-linecap="round"/></g></svg><span class="label">Audience · Ages 13–20</span><p>Has rarely or never called 113.</p><p>Wants to know what to say, without feeling tested.</p></div>
+      <div class="card persona"><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="cop"><circle cx="32" cy="32" r="32"/></clipPath><g clip-path="url(#cop)"><circle cx="32" cy="32" r="32" fill="#BFEBD6"/><path d="M14 64c1-11 8-17 18-17s17 6 18 17Z" fill="#4E7FA8"/><rect x="28" y="38" width="8" height="10" rx="3" fill="#F2C9A8"/><ellipse cx="32" cy="30" rx="11" ry="12.5" fill="#F2C9A8"/><path d="M21 27c0-8 5-12 11-12s11 4 11 12c-3-3-7-5-11-5s-8 2-11 5Z" fill="#8A5A3C"/><path d="M19 32a13 13 0 0 1 26 0" fill="none" stroke="#17151C" stroke-width="2"/><rect x="16.5" y="29" width="5" height="8" rx="2.5" fill="#17151C"/><rect x="42.5" y="29" width="5" height="8" rx="2.5" fill="#17151C"/><path d="M45 36c0 5-4 7-9 7" fill="none" stroke="#17151C" stroke-width="1.5"/><circle cx="28" cy="31" r="1.3" fill="#17151C"/><circle cx="36" cy="31" r="1.3" fill="#17151C"/><path d="M29 36.5c1.8 1.4 4.2 1.4 6 0" stroke="#17151C" stroke-width="1.3" fill="none" stroke-linecap="round"/></g></svg><span class="label">Experts · Emergency dispatch</span><p>Take the emergency calls.</p><p>Need callers who answer quickly and precisely.</p></div>
+      <div class="card persona"><svg class="av" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="cteach"><circle cx="32" cy="32" r="32"/></clipPath><g clip-path="url(#cteach)"><circle cx="32" cy="32" r="32" fill="#FFD9C2"/><path d="M18 31c-1-10 6-17 14-17s15 7 14 17l1 14H17Z" fill="#C98A4B"/><path d="M14 64c1-11 8-17 18-17s17 6 18 17Z" fill="#3BAA74"/><rect x="28" y="38" width="8" height="10" rx="3" fill="#F2C9A8"/><ellipse cx="32" cy="30" rx="11" ry="12.5" fill="#F2C9A8"/><path d="M21 28c1-8 6-12 11-12s10 4 11 12c-5-2-11-4-16-4-2 0-4 2-6 4Z" fill="#C98A4B"/><circle cx="28" cy="31" r="1.3" fill="#17151C"/><circle cx="36" cy="31" r="1.3" fill="#17151C"/><path d="M29 36.5c1.8 1.4 4.2 1.4 6 0" stroke="#17151C" stroke-width="1.3" fill="none" stroke-linecap="round"/></g></svg><span class="label">First use · Basic traffic course</span><p>Here, the app will be mandatory.</p><p>It still has to be something young people want to open again.</p></div>
+    </div>
+  </div>
+  <div class="sys">
+    <span class="label">The system around the app</span>
+    <p>The app is only one part of the service. Many had to pull in the same direction.</p>
+    <ol class="tl tl4">
+      <li style="--c: var(--mint)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></svg></span><span class="tl-n">01 · Expertise</span><b>Stavanger University Hospital and partners</b><p>Stavanger University Hospital leads the project, with the Norwegian First Aid Council, the Red Cross and Trygg Trafikk.</p></li>
+      <li style="--c: var(--lavender)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6.5 3 3"/><path d="M4 20l9.5-9.5"/><path d="M16 3.5a3.5 3.5 0 0 1 4.5 4.5L18 10.5 13.5 6 16 3.5Z"/></svg></span><span class="tl-n">02 · Builders</span><b>Sklls and Webstep</b><p>Sklls develops the app and the AI operator. Webstep did the research and design.</p></li>
+      <li style="--c: var(--peach)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.8-4 3.8-6.2 7.5-6.2s6.7 2.2 7.5 6.2"/></svg></span><span class="tl-n">03 · Users</span><b>Young people aged 13–20</b><p>Practise the call, starting in the basic traffic course.</p></li>
+      <li style="--c: var(--pink)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18v-5.5a5 5 0 0 1 10 0V18"/><path d="M5 18h14v3H5z"/><path d="M12 3v2.2"/><path d="m4.6 6.6 1.5 1.5"/><path d="m19.4 6.6-1.5 1.5"/></svg></span><span class="tl-n">04 · Feels the impact</span><b>Emergency dispatch</b><p>Gets more confident and precise callers.</p></li>
+    </ol>
+  </div>
+</div>
+</div>
+</section>
+<section class="chapter" id="konsept"><div class="wrap">
+  <span class="pill" style="--c: var(--lavender)"><i></i>Concept and testing</span>
+  <h2>From sketch to <em>tested prototype.</em></h2>
+  <p>I had lead responsibility for the visual design, with input and feedback from design colleagues. Both the look and the prototype were tested with the target group before we moved on.</p>
+</div>
+<div class="wrap block" style="padding-top:clamp(40px,5vw,64px)">
+  <h3 class="sec-h" style="text-align:center">What we had to balance</h3>
+  <div class="blist" style="margin:28px auto clamp(56px,7vw,96px)">
+    <div class="brow" style="--c: var(--mint)">
+      <div class="scale" aria-hidden="true"><span>Realism</span><i><em style="left:62%"></em></i><span>Safety</span></div>
+      <h4>Serious enough to learn from, without scaring</h4>
+      <p><span class="label">The choice</span>Illustrations instead of real photos, but with a ticking clock to add urgency.</p>
+    </div>
+    <div class="brow" style="--c: var(--lavender)">
+      <div class="scale" aria-hidden="true"><span>Age 13</span><i><em style="left:66%"></em></i><span>Age 18</span></div>
+      <h4>A look for both 13- and 18-year-olds</h4>
+      <p><span class="label">The choice</span>Starting with the basic traffic course narrowed the target group, and made it easier to get the look right.</p>
+    </div>
+    <div class="brow" style="--c: var(--peach)">
+      <div class="scale" aria-hidden="true"><span>Ideas</span><i><em style="left:70%"></em></i><span>Budget</span></div>
+      <h4>Many good ideas, one first version</h4>
+      <p><span class="label">The choice</span>We prioritised the core, the call itself, and parked ideas like team play and VR for later.</p>
+    </div>
+  </div>
+  <h3 class="sec-h" style="text-align:center;margin-bottom:28px !important">How we worked</h3>
+  <div class="steps4">
+    <div class="lcard" style="--c: var(--mint)"><span class="label">01 · Synthesis</span><h4>Patterns in the research</h4><p>I sorted notes and answer sheets in FigJam, and found patterns and needs across the groups.</p></div>
+    <div class="lcard" style="--c: var(--lavender)"><span class="label">02 · Lo-fi</span><h4>User flow first</h4><p>The whole flow was sketched in greyscale: home, level map, scenario, call and result.</p></div>
+    <div class="lcard" style="--c: var(--peach)"><span class="label">03 · Guerrilla testing</span><h4>Three visual directions</h4><p>Children and young people passing by in central Stavanger voted on the look and the name. Quick, cheap and honest.</p></div>
+    <div class="lcard" style="--c: var(--pink)"><span class="label">04 · User testing</span><h4>Clickable prototype</h4><p>The chosen direction was built out into a clickable prototype and tested with the target group.</p></div>
+  </div>
+  <div class="figpair">
+    <figure><img decoding="async" width="1130" height="773" src="case/sim-skisser.webp" alt="Lo-fi greyscale sketches and first colour sketches in Figma"><figcaption>Lo-fi sketches and the first colour version in Figma.</figcaption></figure>
+    <figure><img decoding="async" width="560" height="1100" src="case/sim-konsepter.webp" alt="Three visual directions put up for a vote"><figcaption>The three directions from the guerrilla testing.</figcaption></figure>
+  </div>
+  <div style="margin-top:clamp(56px,7vw,96px)">
+    <div class="solo" style="text-align:center">
+      <h3>User testing the prototype</h3>
+      <p>We tested with children and young people over several rounds, taking turns as moderator and observer. We used the findings to adjust the user flow and visual design between rounds, before handing over to Sklls.</p>
+    </div>
+    <div class="panel tl-panel"><span class="label">How we ran the tests</span>
+      <ol class="tl">
+        <li style="--c: var(--mint)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M10 9.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4"/><path d="M12 14.3h.01"/></svg></span><span class="tl-n">01</span><b>Questions first</b><p>Age, and which look and name they liked best.</p></li>
+        <li style="--c: var(--lavender)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/><path d="M10 9.5l2 2 3-3.5"/></svg></span><span class="tl-n">02</span><b>The task</b><p>Click from the start screen through to a call with the AI operator.</p></li>
+        <li style="--c: var(--peach)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a6 6 0 0 1 3.5 10.9V17h-7v-2.1A6 6 0 0 1 12 4Z"/><path d="M9.5 20.5h5"/></svg></span><span class="tl-n">03</span><b>Think aloud</b><p>Participants said what they were thinking as they went, while we observed and took notes.</p></li>
+      </ol>
+      <p class="quote-inline tl-q">“You can’t make any mistakes here. We’re testing the design, not you.”<small>From the test script</small></p>
+    </div>
+  </div>
+</div>
+</section>
+<section class="chapter" id="losning"><div class="wrap">
+  <span class="pill" style="--c: var(--pink)"><i></i>Solution</span>
+  <h2>A game with <em>real conversations.</em></h2>
+  <p>Players choose a scenario on the level map, call an AI operator and get feedback afterwards.</p>
+</div>
+<div class="wrap"><div class="two" style="margin-top:clamp(40px,5vw,64px)"><figure class="panel" style="margin:0"><div class="phones" style="--n:1;--mw:240px"><img width="700" height="1372" decoding="async" src="case/sim-kart.webp" alt="Level map with scenarios and stars"></div></figure><div><span class="label">Step 1</span><h3 style="margin-top:10px">Choose a scenario</h3><p>The level map has scenarios such as accidents, illness and fire. Stars show how well it went.</p><div class="cards"><div class="card"><span class="label">Why</span><p>The level map came from the young people themselves. Levels and stars give a sense of mastery and make you want to try again.</p></div></div></div></div><div class="two" style="margin-top:clamp(40px,5vw,64px)"><div><span class="label">Step 2</span><h3 style="margin-top:10px">See what’s happening</h3><p>The situation is shown as an illustration with sound. The clock is ticking, and players can send video to the operator.</p><div class="cards"><div class="card"><span class="label">Why</span><p>Illustrations make it serious without being frightening. Video is included because emergency dispatch uses it more and more, and the young people needed to practise it.</p></div></div></div><figure class="panel" style="margin:0"><div class="phones" style="--n:1;--mw:240px"><img width="700" height="1372" decoding="async" src="case/sim-scen.webp" alt="Scenario with timer and video"></div></figure></div><div class="two" style="margin-top:clamp(40px,5vw,64px)"><figure class="panel" style="margin:0"><div class="phones" style="--n:1;--mw:240px"><img width="700" height="1372" decoding="async" src="case/sim-tlf.webp" alt="Phone call with the AI operator"></div></figure><div><span class="label">Step 3</span><h3 style="margin-top:10px">Call and talk</h3><p>Players speak out loud with the AI operator, who asks the same questions as in a real call.</p><div class="cards"><div class="card"><span class="label">Why</span><p>The call is what you’re practising, so players speak instead of tapping.</p></div></div></div></div><div class="two" style="margin-top:clamp(40px,5vw,64px)"><div><span class="label">Step 4</span><h3 style="margin-top:10px">Get feedback</h3><p>Score, time and what went right, plus one concrete tip for next time.</p><div class="cards"><div class="card"><span class="label">Why</span><p>The young people wanted to know what they did well, and what they could have done better. A specific tip teaches more than a score alone.</p></div></div></div><figure class="panel" style="margin:0"><div class="phones" style="--n:1;--mw:240px"><img width="700" height="1372" decoding="async" src="case/sim-res.webp" alt="Results screen with score and tips"></div></figure></div></div>
+</section>
+<section class="chapter" id="ai"><div class="wrap">
+  <span class="pill" style="--c: var(--peach)"><i></i>AI in the process</span>
+  <h2>AI as a tool, <em>not a designer.</em></h2>
+  <p>Sklls challenged us to use generative AI and prompting in everything we did. The aim was to keep pace and stay on budget, without compromising quality.</p>
+</div>
+<div class="wrap block" style="padding-top:clamp(40px,5vw,64px)">
+  <div class="two top">
+    <div>
+      <h3>What worked, and what didn’t</h3>
+      <p>With Midjourney we made icons, elements and illustrations of the scenarios, put together as comic-style image series. It was far faster and cheaper than hiring an illustrator, but it took many rounds to make the images hang together.</p>
+      <p>We used ChatGPT for brainstorming, drafts, and shortening and improving the app’s copy. Its suggestions for workshop formats didn’t always hit the mark, and we ended up doing the game design by hand. Everything generated had to be quality-checked.</p>
+      <p class="quote-inline">“We learned that it’s still important to think for yourself.”<small>Me, in Webstep’s article about the project</small></p>
+    </div>
+    <div class="panel">
+      <div class="ai-split">
+        <div><span class="label">Made with AI</span><ul><li>Illustrations (Midjourney)</li><li>Brainstorming (ChatGPT)</li><li>Copy editing</li><li>Voice and sound</li></ul></div>
+        <div><span class="label">Made by hand</span><ul><li>Game design and rules</li><li>Workshop format</li><li>User flows</li><li>UI and visual design</li><li>Quality control</li></ul></div>
+      </div></div>
+  </div>
+</div>
+</section>
+<section class="chapter" id="refleksjon"><div class="wrap">
+  <span class="pill" style="--c: var(--lavender)"><i></i>Reflection</span>
+  <h2>Delivered, and <em>still in development.</em></h2>
+  <p>We delivered a complete design and a tested prototype to Sklls. Stavanger University Hospital describes the app as in development, with planned use in schools and driver training.</p>
+</div>
+<div class="wrap block" style="padding-top:clamp(40px,5vw,64px)"><div class="lcards"><div class="lcard" style="--c: var(--mint)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="7" r="2.6"/><path d="M17.5 12.5c2.3.3 3.8 1.9 4.2 4.5"/></svg></span><span class="label">What I learned</span><h4>Involve the audience early</h4><p>Several of the most important insights, like the video call, came from watching the young people try it themselves, not from the interviews.</p></div><div class="lcard" style="--c: var(--peach)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 3.9 2.1 5.5 6 6-3.9.5-5.5 2.1-6 6-.5-3.9-2.1-5.5-6-6 3.9-.5 5.5-2.1 6-6Z"/></svg></span><span class="label">What I learned</span><h4>AI saves time, not thinking</h4><p>It freed up time for research and concept, but we had to make the calls ourselves.</p></div><div class="lcard" style="--c: var(--lavender)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="label">Next step</span><h4>Test in the classroom</h4><p>In the basic traffic course, measuring whether players answer faster and more precisely. The pause button and sound-free use the young people suggested should be included too.</p></div></div></div>
+</section>
+<section class="next"><div class="wrap"><a href="digivent-en.html"><div><small>Next case · Health</small><h3>Safer waiting at the emergency clinic</h3></div><span class="go">Read the case <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-cta">
+      <h2>Let’s <em>talk.</em></h2>
+      <div class="f-links">
+        <a href="mailto:michelle.osnes@gmail.com">michelle.osnes@gmail.com</a>
+        <a href="https://www.linkedin.com/in/michelleosnes/" target="_blank" rel="noopener">LinkedIn <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+    <div class="foot"><span class="f-brand" aria-hidden="true"><svg viewBox="-1 0 59.9 27.6" aria-hidden="true"><path d="M5.9 26.7V13.8A5.1 7.1 0 0 1 16.1 13.8V20.9A5.8 5.8 0 0 0 21.9 26.7V13.8A5.1 7.1 0 0 1 32.1 13.8H37.9A10.9 12.9 0 0 0 19 5.04A10.9 12.9 0 0 0 0.1 13.8V20.9A5.8 5.8 0 0 0 5.9 26.7Z" fill="currentColor"/><circle cx="45" cy="13.8" r="10" fill="none" stroke="currentColor" stroke-width="5.8"/></svg></span><span>© <span id="year">2026</span> Michelle Osnes</span></div>
+  </div>
+</footer>
+<script>
+document.getElementById('year') && (document.getElementById('year').textContent = new Date().getFullYear());
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.chapters a'));
+  if (!('IntersectionObserver' in window)) return;
+  var map = {}; links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { links.forEach(function (a) { a.classList.remove('on'); }); var a = map[e.target.id]; a.classList.add('on'); var ol = a.closest('ol'); if (ol.scrollWidth > ol.clientWidth) ol.scrollTo({left: a.offsetLeft - ol.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth'}); } });
+  }, { rootMargin: '-35% 0px -60% 0px' });
+  Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+})();
+(function () {
+  if (!document.documentElement.classList.contains('js-mo') || !('IntersectionObserver' in window)) return;
+  var sel = '.ov-lead, .chapter > .wrap, .lcards, .facts4, .two > *, .band .wrap, figure.panel, .wrap > .panel, .quotes, .ov-it, .next a, .jr';
+  var els = [].slice.call(document.querySelectorAll(sel)).filter(function (el) { return !el.closest('.c-head'); });
+  els.forEach(function (el) { el.classList.add('mo'); });
+  els.forEach(function (el) { var sib = [].slice.call(el.parentElement.children).filter(function (x) { return x.classList.contains('mo'); }); var i = sib.indexOf(el); if (i > 0) el.style.setProperty('--d', Math.min(i, 2) * 0.12 + 's'); });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.forEach(function (el) { io.observe(el); });
+  var cov = document.querySelector('.c-head .cover img'), tick = false;
+  if (cov) addEventListener('scroll', function () { if (tick) return; tick = true; requestAnimationFrame(function () { var y = Math.min(scrollY, 900); cov.style.transform = 'scale(' + (1 + y * 0.00005) + ')'; tick = false; }); }, { passive: true });
+})();
+(function () {
+  var vs = [].slice.call(document.querySelectorAll('video[data-inview]'));
+  if (!vs.length) return;
+  if (!('IntersectionObserver' in window)) { vs.forEach(function (v) { v.play(); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: .45 });
+  vs.forEach(function (v) { io.observe(v); });
+})();
+(function () {
+  document.querySelectorAll('[data-evo]').forEach(function (box) {
+    var imgs = box.querySelectorAll('.evo-phone img'), steps = box.querySelectorAll('.evo-steps li'), i = 0, t = null, hold = false;
+    function show(n) { i = n; imgs.forEach(function (im, k) { im.classList.toggle('on', k === n); }); steps.forEach(function (li, k) { li.classList.toggle('on', k === n); }); }
+    function loop() { clearInterval(t); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; t = setInterval(function () { if (!hold) show((i + 1) % imgs.length); }, 5000); }
+    steps.forEach(function (li, k) { li.querySelector('button').addEventListener('click', function () { show(k); loop(); }); });
+    box.addEventListener('mouseenter', function () { hold = true; }); box.addEventListener('mouseleave', function () { hold = false; });
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { show(0); loop(); } else clearInterval(t); }); }, { threshold: .4 }).observe(box); } else loop();
+  });
+})();
+</script>
+</body>
+</html>
