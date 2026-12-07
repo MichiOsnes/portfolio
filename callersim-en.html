@@ -336,6 +336,8 @@ footer .wrap { padding-bottom: 32px; padding-top: clamp(56px, 7vw, 88px); }
 .sys > p { color: var(--muted); font-size: 15.5px; margin: 8px auto 0; max-width: 560px; }
 .sys .tl { margin-top: 28px; }
 .sys .tl b { font-size: 18px; }
+.p-title { font-size: clamp(24px, 2.2vw, 30px); letter-spacing: -.03em; line-height: 1.1; margin: 0 auto 12px; text-align: center; }
+.p-lead { color: var(--muted); font-size: 16px; line-height: 1.6; margin: 0 auto clamp(26px, 3vw, 38px); max-width: 640px; text-align: center; text-wrap: pretty; }
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-mo');</script>
 <script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash){window.scrollTo(0,0);addEventListener('load',function(){window.scrollTo(0,0)});}</script>
@@ -413,11 +415,9 @@ footer .wrap { padding-bottom: 32px; padding-top: clamp(56px, 7vw, 88px); }
   <p>We held in-depth interviews with experts in emergency medicine, including researchers and people who take emergency calls. In parallel, we ran co-design workshops with young people from volunteer organisations and pupils at a lower secondary school.</p>
 </div>
 <div class="wrap block" style="padding-top:clamp(40px,5vw,64px)">
-  <div class="solo" style="text-align:center">
-    <h3>Experience first, then design</h3>
-    <p>Before the young people said anything about the app, they got to feel the situation for themselves, while we observed and took notes. That gave us insight we wouldn’t have got from interviews alone: what is hard when every second counts, and what they actually need to practise.</p>
-  </div>
   <div class="panel tl-panel"><span class="label">How we ran the first workshop</span>
+    <h3 class="p-title">Experience first, then design</h3>
+    <p class="p-lead">Before the young people said anything about the app, they got to feel the situation for themselves, while we observed and took notes. That gave us insight we wouldn’t have got from interviews alone: what is hard when every second counts, and what they actually need to practise.</p>
     <ol class="tl tl4">
       <li style="--c: var(--mint)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4l-2-2.5h-2L9 17H5a2 2 0 0 1-2-2V9Z"/><circle cx="8" cy="12" r="1.3"/><circle cx="16" cy="12" r="1.3"/></svg></span><span class="tl-n">01</span><b>VR scenario</b><p>Participants experienced a simulated traffic accident in VR headsets.</p></li>
       <li style="--c: var(--lavender)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span><span class="tl-n">02</span><b>The emergency call</b><p>They called emergency dispatch, and later tested an early version of the AI operator.</p></li>
@@ -508,11 +508,9 @@ footer .wrap { padding-bottom: 32px; padding-top: clamp(56px, 7vw, 88px); }
     <figure><img decoding="async" width="560" height="1100" src="case/sim-konsepter.webp" alt="Three visual directions put up for a vote"><figcaption>The three directions from the guerrilla testing.</figcaption></figure>
   </div>
   <div style="margin-top:clamp(56px,7vw,96px)">
-    <div class="solo" style="text-align:center">
-      <h3>User testing the prototype</h3>
-      <p>We tested with children and young people over several rounds, taking turns as moderator and observer. We used the findings to adjust the user flow and visual design between rounds, before handing over to Sklls.</p>
-    </div>
     <div class="panel tl-panel"><span class="label">How we ran the tests</span>
+    <h3 class="p-title">User testing the prototype</h3>
+    <p class="p-lead">We tested with children and young people over several rounds, taking turns as moderator and observer. We used the findings to adjust the user flow and visual design between rounds, before handing over to Sklls.</p>
       <ol class="tl">
         <li style="--c: var(--mint)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M10 9.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4"/><path d="M12 14.3h.01"/></svg></span><span class="tl-n">01</span><b>Questions first</b><p>Age, and which look and name they liked best.</p></li>
         <li style="--c: var(--lavender)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/><path d="M10 9.5l2 2 3-3.5"/></svg></span><span class="tl-n">02</span><b>The task</b><p>Click from the start screen through to a call with the AI operator.</p></li>
