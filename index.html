@@ -322,7 +322,7 @@ footer .foot { border-top: 1px solid rgba(255,253,249,.16); color: rgba(255,253,
 .tw-note { background: #FFF3C4; border-radius: 4px; box-shadow: 0 8px 16px rgba(23,21,28,.08); font-family: var(--serif); font-size: 12px; line-height: 1.2; padding: 10px 10px 14px; position: absolute; right: 9%; top: 22px; transform: rotate(5deg); width: 26%; }
 .tw-spark { align-items: center; background: var(--mint); border-radius: 50%; bottom: 14px; display: flex; font-size: 13px; height: 28px; justify-content: center; position: absolute; right: 14%; width: 28px; }
 .tw-cur { left: 52%; position: absolute; top: 88px; }
-@media (min-width: 861px) { .ev .tw { margin-top: -64px; } }
+@media (min-width: 861px) { .ev .tw { margin-top: calc(-1 * (1.05 * clamp(34px, 3.6vw, 52px) + clamp(32px, 4vw, 56px))); } }
 @media (max-width: 860px) { .ev { grid-template-columns: 1fr; } }
 
 /* Fargetest: ingen streker, pastell-markering i overskriftene */
@@ -696,7 +696,7 @@ body { background-image: linear-gradient(180deg, #F3DDD6 0, #F6E6DF 420px, rgba(
     </div>
   </section>
 
-  <section class="quote-sec" aria-label="Fra en kunde">
+  <section class="quote-sec" id="sitat" aria-label="Fra en kunde">
     <div class="wrap">
       <svg class="q-mark" viewBox="0 0 48 36" aria-hidden="true"><path d="M4 34c0-12 4-22 16-30l3 4c-6 5-9 10-9 15h7v11H4Zm24 0c0-12 4-22 16-30l3 4c-6 5-9 10-9 15h7v11H28Z" fill="#FFB3D1"/></svg>
       <blockquote>Michelle leverer alltid med det lille ekstra, akkurat slik en konsulent skal være.</blockquote>
@@ -777,17 +777,17 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 <script>
 (function () {
-  var map = [['#styrker', '#FBE6D8'], ['#om', '#F8DCE6'], ['#erfaring', '#ECE7F6']];
+  var map = [['#styrker', '#FBE6D8'], ['#om', '#F8DCE6'], ['#sitat', '#E2F3EA'], ['#erfaring', '#ECE7F6']];
   var base = '#F5EFE7';
   document.body.style.setProperty('background-color', base, 'important');
   var active = {};
   if (!('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { active[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
+    es.forEach(function (e) { var rb = e.rootBounds ? e.rootBounds.height : innerHeight; active[e.target.id] = e.isIntersecting ? Math.min(1, e.intersectionRect.height / rb) : 0; });
     var best = null, r = 0;
     map.forEach(function (m) { var v = active[m[0].slice(1)] || 0; if (v > r) { r = v; best = m[1]; } });
     document.body.style.setProperty('background-color', best && r > .35 ? best : base, 'important');
-  }, { threshold: [0, .2, .35, .5, .7, 1], rootMargin: '-15% 0px -15% 0px' });
+  }, { threshold: Array.from({ length: 41 }, function (_, i) { return i / 40; }), rootMargin: '-15% 0px -15% 0px' });
   map.forEach(function (m) { var el = document.querySelector(m[0]); if (el) io.observe(el); });
 })();
 </script>
