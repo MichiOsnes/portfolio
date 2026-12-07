@@ -40,7 +40,8 @@ p { margin: 0; }
 .back:hover { color: var(--ink); }
 .c-head h1 { font-size: clamp(40px, 5.4vw, 76px); isolation: isolate; letter-spacing: -.045em; line-height: 1.02; margin: 20px auto 0; max-width: 13em; }
 .c-head h1 em { position: relative; }
-.c-head h1 em::after { background: var(--pink); border-radius: 99px; bottom: .08em; content: ""; height: .14em; left: 0; opacity: .75; position: absolute; right: 0; z-index: -1; }
+.c-head h1 em::after { content: none; }
+.c-head h1 .hl { background: linear-gradient(color-mix(in srgb, var(--pink) 75%, transparent), color-mix(in srgb, var(--pink) 75%, transparent)) no-repeat 0 calc(100% - .08em) / 100% .14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .lead { color: var(--muted); font-size: clamp(17px, 1.4vw, 19px); margin: 20px auto 0; max-width: 34em; }
 .cover { border-radius: 28px; margin-top: clamp(36px, 5vw, 56px); overflow: hidden; }
 .cover img { aspect-ratio: 16 / 9; display: block; object-fit: cover; width: 100%; }
@@ -282,7 +283,7 @@ footer .wrap { padding-bottom: 32px; padding-top: clamp(56px, 7vw, 88px); }
 <section class="c-head"><div class="wrap">
   <a class="back" href="index.html#prosjekter"><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M10 6H2.5M6 2.5L2.5 6 6 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Alle prosjekter</a><br>
   <span class="pill" style="--c: var(--peach)"><i></i>Eget prosjekt · Spira</span>
-  <h1>Der hvert lille steg <em>blir til noe fint.</em></h1>
+  <h1>Der hvert lille steg <em>blir til noe <span class="hl">fint.</span></em></h1>
   <p class="lead">Et eget prosjekt der jeg lærte å lage en ekte app med AI, og fant ut hvor mye designfaget fortsatt betyr.</p>
   <div class="cover"><img width="2400" height="1500" decoding="async" src="case/spira-cover.webp" alt="Spira: velkomst, I dag og verktøy på tre telefoner"></div>
 </div></section>
@@ -325,16 +326,16 @@ footer .wrap { padding-bottom: 32px; padding-top: clamp(56px, 7vw, 88px); }
 <section class="chapter" id="slik"><div class="wrap">
   <span class="pill" style="--c: var(--peach)"><i></i>Slik jobbet jeg</span>
   <h2>AI bygger fort. <em>Retningen er min.</em></h2>
-  <p>Claude Code skrev koden, og tegningene ble laget med AI-bildeverktøy. Men AI vet ikke hva som er riktig for brukeren. Det måtte jeg avgjøre, hele veien.</p>
+  <p>Spira var et eget prosjekt for å utfordre meg selv og teste AI-verktøy, ikke et kundeprosjekt. Derfor jobbet jeg raskt og utforskende, med meg selv som første bruker. Claude Code skrev koden og tegningene ble laget med AI-bildeverktøy, men retningen og valgene var mine.</p>
 </div>
 <div class="wrap block" style="padding-top:clamp(40px,5vw,64px)">
   <div class="two top">
-    <div class="panel"><span class="label">Arbeidsflyten</span>
+    <div class="panel"><span class="label">Et annerledes prosjekt</span>
       <ol class="wsteps">
-        <li><b>Jeg beskriver</b>Hva som skal lages, for hvem, og hvordan det skal føles.</li>
-        <li><b>AI bygger</b>Koden og tegningene, ut fra beskrivelsen og stilreglene mine.</li>
-        <li><b>Jeg vurderer</b>På telefonen, skjerm for skjerm.</li>
-        <li><b>Jeg justerer</b>Om og om igjen, til det er riktig.</li>
+        <li><b>Egenutvikling</b>Lære å bygge en ekte app med AI.</li>
+        <li><b>Utforsking først</b>Prøve, feile og justere raskt.</li>
+        <li><b>Meg selv som første bruker</b>Bygget på egne erfaringer, ikke intervjuer.</li>
+        <li><b>Antakelser, ikke funn</b>Kan hjelpe andre, men det må testes.</li>
       </ol></div>
     <div class="panel">
       <div class="ai-split">
@@ -344,20 +345,20 @@ footer .wrap { padding-bottom: 32px; padding-top: clamp(56px, 7vw, 88px); }
   </div>
   <div class="two top" style="margin-top:clamp(48px,6vw,80px)">
     <div>
-      <h3>Der jeg måtte bruke eget hode</h3>
-      <p>Det gikk raskt å lage mye. Etter hvert hadde appen 16 hovedskjermer, og da jeg la dem side om side, hadde den mistet den røde tråden.</p>
+      <h3>Raskt å lage, lett å miste tråden</h3>
+      <p>Med AI gikk det fort å lage mye. Etter kort tid hadde appen 16 hovedskjermer. Hver for seg fungerte de, men da jeg la dem side om side, så jeg at helheten hadde glidd ut. Jeg tok et steg tilbake og gikk gjennom hele appen som designer.</p>
       <ol class="finds">
-        <li style="--c: var(--peach)"><span>1</span><p>To apper oppå hverandre: et koselig sted og et støttesett for tunge dager.</p></li>
-        <li style="--c: var(--lavender)"><span>2</span><p>Fire–fem tegnestiler side om side.</p></li>
-        <li style="--c: var(--pink)"><span>3</span><p>Flere navn på det samme, som «Noe fint» og «En fin ting».</p></li>
+        <li style="--c: var(--peach)"><span>1</span><p><b>Uklart formål.</b> Et koselig sted og et støttesett for tunge dager kjempet om plassen.</p></li>
+        <li style="--c: var(--lavender)"><span>2</span><p><b>Ingen felles stil.</b> Fire–fem tegnestiler side om side.</p></li>
+        <li style="--c: var(--pink)"><span>3</span><p><b>Dobbelt opp.</b> Flere funksjoner gjorde nesten det samme, og én het både «Noe fint» og «En fin ting». Det ble uklart hvor ting hørte hjemme.</p></li>
       </ol>
     </div>
     <div class="panel"><span class="label">Det jeg bestemte</span>
       <ol class="wsteps">
-        <li><b>Én setning</b>«Ditt rolige sted for glede og orden i hverdagen, der hvert lille steg blir til noe fint.»</li>
-        <li><b>Støtten i bakgrunnen</b>Trygg og verktøyene for tunge stunder blir, men er ikke det første du møter.</li>
-        <li><b>Stilregler</b>Én tegnestil, Spira-pastell og tekst som er kort, varm og uten press.</li>
-        <li><b>Fire spørsmål</b>Før noe nytt: Passer det setningen? Gir det noe tilbake? Hører det hjemme? Finnes det allerede?</li>
+        <li><b>Én setning som kompass</b>«Et rolig sted der hvert lille steg blir til noe fint.»</li>
+        <li><b>Støtten i bakgrunnen</b>Hjelp for tunge dager er der, men møter deg ikke først.</li>
+        <li><b>Stilregler</b>Én tegnestil, pastellfarger og en varm tone.</li>
+        <li><b>Fire spørsmål</b>Et filter før noe nytt kommer inn, som «Finnes det allerede?»</li>
       </ol></div>
   </div>
 </div>
@@ -391,7 +392,7 @@ footer .wrap { padding-bottom: 32px; padding-top: clamp(56px, 7vw, 88px); }
   <h2>AI gjør meg raskere, <em>ikke overflødig.</em></h2>
   <p>Spira er fortsatt under utvikling. Det viktigste jeg tar med meg er hvor mye designkunnskap betyr når det går så fort å lage.</p>
 </div>
-<div class="wrap block" style="padding-top:clamp(40px,5vw,64px)"><div class="lcards"><div class="lcard" style="--c: var(--peach)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 3.9 2.1 5.5 6 6-3.9.5-5.5 2.1-6 6-.5-3.9-2.1-5.5-6-6 3.9-.5 5.5-2.1 6-6Z"/></svg></span><span class="label">Det jeg lærte</span><h4>Fart krever retning</h4><p>Når det er lett å lage mye, blir det viktigere å vite hva man velger bort.</p></div><div class="lcard" style="--c: var(--mint)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4Z"/></svg></span><span class="label">Det jeg lærte</span><h4>Helheten må jeg se selv</h4><p>AI løser én skjerm om gangen. Den røde tråden er designerens jobb.</p></div><div class="lcard" style="--c: var(--lavender)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="7" r="2.6"/><path d="M17.5 12.5c2.3.3 3.8 1.9 4.2 4.5"/></svg></span><span class="label">Neste steg</span><h4>Teste med ekte brukere</h4><p>Med 3–5 personer: forstår de drivhuset, og føles det uten press?</p></div></div></div>
+<div class="wrap block" style="padding-top:clamp(40px,5vw,64px)"><div class="lcards"><div class="lcard" style="--c: var(--peach)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 3.9 2.1 5.5 6 6-3.9.5-5.5 2.1-6 6-.5-3.9-2.1-5.5-6-6 3.9-.5 5.5-2.1 6-6Z"/></svg></span><span class="label">Det jeg lærte</span><h4>Fart krever retning</h4><p>Når det er lett å lage mye, blir det viktigere å vite hva man velger bort.</p></div><div class="lcard" style="--c: var(--mint)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4Z"/></svg></span><span class="label">Det jeg lærte</span><h4>Helheten må jeg se selv</h4><p>AI løser én skjerm om gangen. Den røde tråden er designerens jobb.</p></div><div class="lcard" style="--c: var(--lavender)"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="7" r="2.6"/><path d="M17.5 12.5c2.3.3 3.8 1.9 4.2 4.5"/></svg></span><span class="label">Neste steg</span><h4>Teste med ekte brukere</h4><p>Med 3–5 personer: gir appen dem noe, og har de lyst til å komme tilbake?</p></div></div></div>
 </section>
 <section class="next"><div class="wrap"><a href="callersim.html"><div><small>Neste case · Læring</small><h3>Øv på å ringe 113 før det gjelder</h3></div><span class="go">Les casen <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></section>
 </main>
