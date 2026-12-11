@@ -351,7 +351,8 @@ footer .wrap { padding-bottom: 32px; padding-top: clamp(56px, 7vw, 88px); }
 .fx-err { color: #C8323A; font-size: 12px; font-weight: 500; margin: -2px 2px 0; }
 @media (max-width: 960px) { .fx { grid-template-columns: 1fr; } .fx-card { max-width: 520px; } .fx-demo { height: auto; min-height: 200px; } }
 .lcard.pair { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
-.pair-fix { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 18px; }
+.pair-fix { align-self: stretch; background: color-mix(in srgb, var(--c) 32%, var(--paper)); border-radius: 16px; margin: 22px -8px -10px; padding: 16px 18px 18px; }
+.pair-fix .label { margin-bottom: 6px; }
 .pair-fix .label { color: var(--ink); }
 .pair-fix p { color: var(--ink); }
 /* Kanban-visning, gjenskapt i kode med Dmaze-komponentene */
