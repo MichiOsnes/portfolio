@@ -249,6 +249,12 @@ footer .wrap { padding-bottom: 32px; padding-top: clamp(56px, 7vw, 88px); }
 .lang, .nav-cv, .wordmark { white-space: nowrap; }
 @media (max-width: 560px) { .nav { gap: 14px !important; } .nav > a:not(.nav-cv):not(:first-child) { display: none !important; } }
 .wrap.block { padding-left: var(--gutter); padding-right: var(--gutter); }
+.tech-intro { margin-bottom: clamp(24px, 3vw, 36px); }
+.tech-intro h3 { margin-bottom: 0; }
+.wsteps.grid2 { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wsteps.grid2 li + li { margin-top: 0; }
+@media (max-width: 860px) { .wsteps.grid2 { grid-template-columns: 1fr; } }
+.panel .dec-note { color: var(--muted); font-size: 14.5px; line-height: 1.55; margin: 16px 4px 0; }
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-mo');</script>
 <script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash){window.scrollTo(0,0);addEventListener('load',function(){window.scrollTo(0,0)});}</script>
@@ -328,7 +334,7 @@ footer .wrap { padding-bottom: 32px; padding-top: clamp(56px, 7vw, 88px); }
 <section class="chapter" id="slik"><div class="wrap">
   <span class="pill" style="--c: var(--peach)"><i></i>Slik jobbet jeg</span>
   <h2>AI bygger fort. <em>Retningen er min.</em></h2>
-  <p>Spira var et eget prosjekt for å utfordre meg selv og teste AI-verktøy, ikke et kundeprosjekt. Derfor jobbet jeg raskt og utforskende, med meg selv som første bruker. Claude Code skrev koden og tegningene ble laget med AI-bildeverktøy, men retningen og valgene var mine.</p>
+  <p>Spira var et eget prosjekt for å utfordre meg selv og teste AI-verktøy, ikke et kundeprosjekt. Derfor jobbet jeg raskt og utforskende, med meg selv som første bruker. Claude Code skrev koden og tegningene ble laget med AI-bildeverktøy, men retningen og valgene var mine. Appen er bygget i Expo og React Native, og har i dag rundt 20 000 linjer kode.</p>
 </div>
 <div class="wrap block" style="padding-top:clamp(40px,5vw,64px)">
   <div class="two top">
@@ -342,7 +348,7 @@ footer .wrap { padding-bottom: 32px; padding-top: clamp(56px, 7vw, 88px); }
     <div class="panel">
       <div class="ai-split">
         <div><span class="label">Laget med AI</span><ul><li>Koden</li><li>Tegningene</li><li>Forslag til tekst</li></ul></div>
-        <div><span class="label">Laget av meg</span><ul><li>Idé og retning</li><li>Brukerflyt og UX</li><li>Stilregler og UI</li><li>Tone og tekst</li><li>Alle valg</li></ul></div>
+        <div><span class="label">Laget av meg</span><ul><li>Idé og retning</li><li>Brukerflyt og UX</li><li>Stilregler og UI</li><li>Tone og tekst</li><li>Designbeslutninger og prioriteringer</li></ul></div>
       </div></div>
   </div>
   <div class="two top" style="margin-top:clamp(48px,6vw,80px)">
@@ -361,14 +367,15 @@ footer .wrap { padding-bottom: 32px; padding-top: clamp(56px, 7vw, 88px); }
         <li><b>Støtten i bakgrunnen</b>Hjelp for tunge dager er der, men møter deg ikke først.</li>
         <li><b>Stilregler</b>Én tegnestil, pastellfarger og en varm tone.</li>
         <li><b>Fire spørsmål</b>Et filter før noe nytt kommer inn, som «Finnes det allerede?»</li>
-      </ol></div>
+      </ol>
+      <p class="dec-note">Alt dette står i filen Claude Code leser før den bygger noe nytt, og farger, fonter og former ligger samlet i én temafil. Da gjelder reglene hver gang, ikke bare når jeg husker dem.</p></div>
   </div>
 </div>
 </section>
 <section class="chapter" id="appen"><div class="wrap">
   <span class="pill" style="--c: var(--pink)"><i></i>Appen</span>
   <h2>Små steg som <em>vokser.</em></h2>
-  <p>Tre deler bærer appen: dagen din, drivhuset og det fine du samler.</p>
+  <p>Tre deler bærer appen: dagen din, drivhuset og Lyspunkt.</p>
 </div>
 <div class="wrap"><figure class="panel" style="margin:clamp(40px,5vw,64px) 0 0"><span class="label">I dag</span><h3 style="margin:8px 0 6px;text-align:center">Dagen din</h3><p style="margin:0 auto 18px;max-width:34em;text-align:center">Små rutiner for morgen, dag og kveld, med ett forslag om gangen. Forsiden følger humøret og tiden på døgnet, så det ikke blir for mye på tunge dager.</p>
     <div class="evo" data-evo>
@@ -387,7 +394,7 @@ footer .wrap { padding-bottom: 32px; padding-top: clamp(56px, 7vw, 88px); }
         <li><button type="button"><b>Kveld</b><span>«Rydde én ting. Bare én, så holder det.»</span></button></li>
       </ol>
     </div>
-    <figcaption>Morgensjekken og tiden på døgnet styrer forsiden. Himmelen, forslaget og tonen følger hvordan du har det, og på tunge dager kommer din egen setning og Trygg nærmere.</figcaption></figure><div class="two" style="margin-top:clamp(40px,5vw,64px)"><div><span class="label">Hagen</span><h3 style="margin-top:10px">Drivhuset</h3><p>Hvert lille steg gir plantene vann. Over tid vokser de, og vennskapet med dem også: de sender lapper, forteller om seg selv og blir glade for det du gjør. Drivhuset fylles i takt med at du tar vare på deg selv.</p><div class="cards"><div class="card"><span class="label">Hvorfor</span><p>Belønningen er et forhold som vokser, ikke en rekke som kan brytes. Tar du en pause, venter de på deg.</p></div></div></div><figure class="panel" style="margin:0"><div class="phones" style="--n:1;--mw:240px"><video src="case/spira-drivhus.mp4" poster="case/spira-drivhus.webp" muted loop playsinline preload="metadata" data-inview aria-label="Drivhuset med planter og pinnsvinet Pinnie"></video></div></figure></div><div class="two" style="margin-top:clamp(40px,5vw,64px)"><figure class="panel" style="margin:0"><div class="phones" style="--n:1;--mw:240px"><video src="case/spira-lyspunkt.mp4" poster="case/spira-lyspunkt.webp" muted loop playsinline preload="metadata" data-inview aria-label="Dagens lyspunkt med bilde"></video></div></figure><div><span class="label">Lyspunkt</span><h3 style="margin-top:10px">Det fine</h3><p>Lyspunkt hjelper deg å se mer av det fine du allerede har i livet. Du skriver ned det som gjorde dagen bedre, med bilde om du vil, og appen trekker frem ett om gangen. Samlingene og «Se tilbake» viser alt det gode over uker og måneder.</p><div class="cards"><div class="card"><span class="label">Hvorfor</span><p>Det er lett å huske det tunge og glemme det fine. Når det gode samles og kommer tilbake, blir det lettere å legge merke til.</p></div></div></div></div></div>
+    <figcaption>Morgensjekken og tiden på døgnet styrer forsiden. Himmelen, forslaget og tonen følger hvordan du har det, og på tunge dager kommer din egen setning og Trygg nærmere.</figcaption></figure><div class="two" style="margin-top:clamp(40px,5vw,64px)"><div><span class="label">Hagen</span><h3 style="margin-top:10px">Drivhuset</h3><p>Hvert lille steg gir plantene vann. Over tid vokser de, og vennskapet med dem også: de sender lapper, forteller om seg selv og blir glade for det du gjør. Drivhuset fylles i takt med at du tar vare på deg selv.</p><div class="cards"><div class="card"><span class="label">Hvorfor</span><p>Belønningen er et forhold som vokser, ikke en rekke som kan brytes. Tar du en pause, venter de på deg.</p></div></div></div><figure class="panel" style="margin:0"><div class="phones" style="--n:1;--mw:240px"><video src="case/spira-drivhus.mp4" poster="case/spira-drivhus.webp" muted loop playsinline preload="metadata" data-inview aria-label="Drivhuset med planter og pinnsvinet Pinnie"></video></div></figure></div><div class="two" style="margin-top:clamp(40px,5vw,64px)"><figure class="panel" style="margin:0"><div class="phones" style="--n:1;--mw:240px"><video src="case/spira-lyspunkt.mp4" poster="case/spira-lyspunkt.webp" muted loop playsinline preload="metadata" data-inview aria-label="Dagens lyspunkt med bilde"></video></div></figure><div><span class="label">Det fine</span><h3 style="margin-top:10px">Lyspunkt</h3><p>Lyspunkt hjelper deg å se mer av det fine du allerede har i livet. Du skriver ned det som gjorde dagen bedre, med bilde om du vil, og appen trekker frem ett om gangen. Samlingene og «Se tilbake» viser alt det gode over uker og måneder.</p><div class="cards"><div class="card"><span class="label">Hvorfor</span><p>Det er lett å huske det tunge og glemme det fine. Når det gode samles og kommer tilbake, blir det lettere å legge merke til.</p></div></div></div></div></div>
 </section>
 <section class="chapter" id="laerdom"><div class="wrap">
   <span class="pill" style="--c: var(--lavender)"><i></i>Det jeg lærte</span>
